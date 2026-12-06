@@ -38,13 +38,14 @@ function NewMoviedetail() {
             <div className='detail-container'>
                 <div className='detail-card'>
                     {
-                        <img src={`https://image.tmdb.org/t/p/w500${user.poster_path}`} />
+                        <img src={`https://image.tmdb.org/t/p/w500${user.poster_path}`} alt={user.title || "Movie Poster"}/>
 
                     }
                 </div>
                 <div className='detail-info'>
                     <h1>{user.title}</h1>
                     <p><strong>Release Date:</strong>{user.release_date}</p>
+                    {err && <p style={{ color: "#ff6b6b", textAlign: "center" }}>{err}</p>}
                     <p>
                         <strong>Rating:</strong>{user.vote_average.toFixed(1)}
                     </p>

@@ -13,6 +13,7 @@ function MovieWatch() {
       <div className="video-frame">
         <iframe
           src={embedUrl}
+          title="Movie Watch Player"
           width="80%"
           height="550px"
           allowFullScreen
