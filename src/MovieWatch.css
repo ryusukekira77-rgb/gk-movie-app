@@ -1,0 +1,67 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+/* वीडियो फ्रेम को स्क्रीन के बीच में और डार्क बैकग्राउंड पर रखें */
+.video-frame {
+  width: 100%;
+  min-height: 85vh;
+  background-color: #141414;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* वीडियो प्लेयर का बॉर्डर और शैडो */
+.video-frame iframe {
+  width: 85%;
+  max-width: 1000px;
+  height: 550px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+  background-color: #000000;
+}
+
+/* Go back बटन का कंटेनर */
+.btn-back {
+  width: 100%;
+  background-color: #141414;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 30px;
+}
+
+/* Go back बटन का डिज़ाइन */
+.btn-back button {
+  padding: 12px 28px;
+  background-color: #e50914;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.btn-back button:hover {
+  background-color: #b20710;
+  transform: scale(1.05);
+}
+
+/* मोबाइल स्क्रीन के लिए Responsive डिज़ाइन */
+@media (max-width: 600px) {
+  .video-frame {
+    min-height: auto;
+    padding: 15px;
+    padding-top: 30px;
+  }
+
+  .video-frame iframe {
+    width: 100%;
+    height: 240px;
+  }
+}
