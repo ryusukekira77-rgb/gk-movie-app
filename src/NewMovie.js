@@ -2,30 +2,28 @@ import React, { useEffect, useState } from "react";
 import "./NewMovie.css";
 import { useNavigate } from "react-router-dom";
 
-const API_KEY = "1e813dba6f77674d7e3604038542475c";
-
 function NewMovie() {
   const [movies, setMovies] = useState([]);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
     const controller = new AbortController();
-    const timeout = setTimeout(() => {
-      controller.abort();
-    }, 10000);
+    const timeout = setTimeout(() => controller.abort(), 12000);
 
     async function loadMovies() {
       setLoading(true);
       setError("");
+      setNotice("");
 
       const query = search.trim();
       const url =
         query !== ""
-          ? `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(query)}`
-          : `https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}&with_origin_country=IN`;
+          ? `/api/movies?query=${encodeURIComponent(query)}`
+          : `/api/movies`;
 
       try {
         const res = await fetch(url, { signal: controller.signal });
@@ -36,6 +34,9 @@ function NewMovie() {
         }
 
         setMovies(Array.isArray(data.results) ? data.results : []);
+        if (data.source === "fallback" && data.warning) {
+          setNotice(data.warning);
+        }
       } catch (err) {
         if (err.name === "AbortError") {
           setError("Network slow hai, dobara try karein.");
@@ -70,6 +71,8 @@ function NewMovie() {
           placeholder="Search movie..."
         />
       </nav>
+
+      {notice && <p style={{ padding: "8px 16px" }}>{notice}</p>}
 
       {loading ? (
         <h2>Loading Movie...</h2>
@@ -121,4 +124,3 @@ function NewMovie() {
 }
 
 export default NewMovie;
-
